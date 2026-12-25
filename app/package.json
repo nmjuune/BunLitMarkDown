@@ -29,7 +29,6 @@
 		"marked-highlight": "^2.2.1",
 		"marked-katex-extension": "^5.1.4",
 		"mermaid": "^11.4.1",
-		"open-props": "^1.7.15",
-		"playwright": "^1.49.1"
+		"open-props": "^1.7.15"
 	}
 }

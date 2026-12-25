@@ -1,0 +1,10 @@
+node_modules/
+app/node_modules/
+bun.lock
+bun.lockb
+.bun.lock
+app/bun.lock
+app/bun.lockb
+app/.bun.lock
+app/dist/
+.DS_Store

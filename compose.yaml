@@ -1,0 +1,21 @@
+services:
+  bun_lit:
+    image: oven/bun:1-slim
+    working_dir: /app
+    ports:
+    - "3480:3480"
+    volumes:
+#    - ./sample:/app
+    - ./app:/app
+    - node_modules:/app/node_modules
+    - ms-playwright:/root/.cache/ms-playwright
+    command: >
+      sh -c "
+        bun install &&
+        bunx playwright install --with-deps chromium &&
+        bun run dev
+      "
+volumes:
+  node_modules:
+  ms-playwright:
+

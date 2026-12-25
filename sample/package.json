@@ -1,0 +1,30 @@
+{
+	"name": "bun-lit-markdown",
+	"type": "module",
+	"scripts": {
+		"dev": "bun --watch run server.js",
+		"build": "bun run build.js"
+	},
+	"dependencies": {
+		"@shoelace-style/shoelace": "^2.19.1",
+		"@zag-js/accordion": "^1.49.5",
+		"@zag-js/core": "^0.82.0",
+		"@zag-js/dom-query": "^0.82.0",
+		"@zag-js/switch": "^1.49.5",
+		"@zag-js/tabs": "^1.49.5",
+		"@zag-js/vanilla": "^1.49.5",
+		"dompurify": "^3.2.4",
+		"highlight.js": "^11.13.0",
+		"katex": "^0.19.1",
+		"lit": "^3.2.1",
+		"marked": "^15.0.0",
+		"marked-alert": "^2.1.2",
+		"marked-directive": "^1.0.7",
+		"marked-footnote": "^1.4.0",
+		"marked-gfm-heading-id": "^4.1.5",
+		"marked-highlight": "^2.2.4",
+		"marked-katex-extension": "^5.1.13",
+		"mermaid": "^13.0.0",
+		"open-props": "^1.7.15"
+	}
+}

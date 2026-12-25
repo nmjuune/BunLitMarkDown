@@ -1,0 +1,81 @@
+<svg viewBox="0 0 920 360" width="920" height="360">
+  <defs>
+    <linearGradient id="bg-ind" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="card-ind" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrow-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="360" rx="14" fill="url(#bg-ind)"/>
+  <text x="460" y="34" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="13" font-weight="bold" letter-spacing="1.5">PUG-MARKDOWN INDENT PARSER (indent-rule.js)</text>
+
+  <!-- 左側：入力ソースコードの階層 -->
+  <rect x="28" y="54" width="420" height="280" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="238" y="80" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="13" font-weight="bold">Markdown 入力ソース（閉じタグ不要）</text>
+
+  <!-- 基準ライン -->
+  <line x1="68" y1="96" x2="68" y2="314" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="68" y="326" text-anchor="middle" fill="#818cf8" font-family="monospace" font-size="10">baseWidth</text>
+
+  <line x1="108" y1="126" x2="108" y2="274" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="114" y="326" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="10">+stepSize</text>
+
+  <!-- 行1: 開始 -->
+  <rect x="52" y="98" width="376" height="26" rx="4" fill="#1e1b4b"/>
+  <text x="68" y="115" fill="#818cf8" font-family="monospace" font-size="12" font-weight="bold">&lt;&lt;&lt; main</text>
+  <text x="418" y="115" text-anchor="end" fill="#818cf8" font-family="sans-serif" font-size="10">開始（基準幅を記録）</text>
+
+  <!-- 行2: 1階層目 -->
+  <rect x="52" y="130" width="376" height="26" rx="4" fill="#064e3b"/>
+  <text x="68" y="147" fill="#34d399" font-family="monospace" font-size="12">── &lt;&lt;&lt; tabs</text>
+  <text x="418" y="147" text-anchor="end" fill="#34d399" font-family="sans-serif" font-size="10">1階層目で文字種＆幅をロック</text>
+
+  <!-- 行3: 2階層目 -->
+  <rect x="52" y="162" width="376" height="26" rx="4" fill="#0f172a"/>
+  <text x="68" y="179" fill="#94a3b8" font-family="monospace" font-size="12">──── ### Tab 1</text>
+  <text x="418" y="179" text-anchor="end" fill="#64748b" font-family="sans-serif" font-size="10">倍数チェック OK（吸収）</text>
+
+  <!-- 行4: フェンス保護 -->
+  <rect x="52" y="194" width="376" height="48" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="68" y="212" fill="#38bdf8" font-family="monospace" font-size="12">──── ```yaml</text>
+  <text x="68" y="232" fill="#7dd3fc" font-family="monospace" font-size="11">       services: ... ```</text>
+  <text x="418" y="222" text-anchor="end" fill="#38bdf8" font-family="sans-serif" font-size="10">inFence中は無条件保護</text>
+
+  <!-- 行5: 終了判定 -->
+  <line x1="44" y1="254" x2="432" y2="254" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="52" y="264" width="376" height="26" rx="4" fill="#4c0519"/>
+  <text x="68" y="281" fill="#fda4af" font-family="monospace" font-size="12" font-weight="bold">&lt;&lt;&lt; footer</text>
+  <text x="418" y="281" text-anchor="end" fill="#fda4af" font-family="sans-serif" font-size="10">幅 &lt;= baseWidth で自動終了！</text>
+
+  <!-- 中央矢印 -->
+  <line x1="454" y1="194" x2="486" y2="194" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arrow-ind)"/>
+
+  <!-- 右側：3段階の処理パイプライン -->
+  <!-- Step 1 -->
+  <rect x="496" y="54" width="396" height="82" rx="10" fill="url(#card-ind)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="516" y="80" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">1. 基準ステップの自動ロック</text>
+  <text x="516" y="102" fill="#e2e8f0" font-family="sans-serif" font-size="12">最初の非空行から「タブ or スペース」と「1段階の幅」を確定。</text>
+  <text x="516" y="120" fill="#94a3b8" font-family="sans-serif" font-size="11">混在や倍数違反があれば即座に [IndentError] を送出。</text>
+
+  <line x1="694" y1="138" x2="694" y2="152" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-ind)"/>
+
+  <!-- Step 2 -->
+  <rect x="496" y="156" width="396" height="82" rx="10" fill="url(#card-ind)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="516" y="182" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">2. デデント（共通インデント除去）</text>
+  <text x="516" y="204" fill="#e2e8f0" font-family="sans-serif" font-size="12">抽出したブロックの全行から「baseWidth + stepSize」分を削除。</text>
+  <text x="516" y="222" fill="#94a3b8" font-family="sans-serif" font-size="11">4スペース以上の深いネストでもコードブロック誤爆を完全に防止。</text>
+
+  <line x1="694" y1="240" x2="694" y2="254" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-ind)"/>
+
+  <!-- Step 3 -->
+  <rect x="496" y="258" width="396" height="76" rx="10" fill="url(#card-ind)" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="516" y="284" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold">3. 再帰パース（lexer.blockTokens）</text>
+  <text x="516" y="306" fill="#e2e8f0" font-family="sans-serif" font-size="12">デデント済みの本文を Marked に再帰投入し、何階層でもネスト展開。</text>
+</svg>

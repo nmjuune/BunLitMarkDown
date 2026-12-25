@@ -1,0 +1,51 @@
+<svg xmlns="http://w3.org" viewBox="0 0 920 220" width="920" height="220">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6366f1"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="220" rx="14" fill="url(#bg)"/>
+  <text x="460" y="34" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="13" font-weight="bold" letter-spacing="1.5">PUG-MARKDOWN BUILD PIPELINE</text>
+
+  <rect x="28" y="64" width="144" height="112" rx="10" fill="url(#card)" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="100" y="96" text-anchor="middle" fill="#818cf8" font-family="monospace" font-size="12" font-weight="bold">STEP 1</text>
+  <text x="100" y="122" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="bold">Markdown</text>
+  <text x="100" y="144" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">src/markdown/*.md</text>
+
+  <line x1="176" y1="120" x2="202" y2="120" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="208" y="64" width="144" height="112" rx="10" fill="url(#card)" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="280" y="96" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">STEP 2</text>
+  <text x="280" y="122" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="bold">Parser</text>
+  <text x="280" y="144" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">Marked + Syntax</text>
+
+  <line x1="356" y1="120" x2="382" y2="120" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="388" y="64" width="144" height="112" rx="10" fill="url(#card)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="460" y="96" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">STEP 3</text>
+  <text x="460" y="122" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="bold">Bundler</text>
+  <text x="460" y="144" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">Bun.build (JS/CSS)</text>
+
+  <line x1="536" y1="120" x2="562" y2="120" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="568" y="64" width="144" height="112" rx="10" fill="url(#card)" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="640" y="96" text-anchor="middle" fill="#f472b6" font-family="monospace" font-size="12" font-weight="bold">STEP 4</text>
+  <text x="640" y="122" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="bold">Prerender</text>
+  <text x="640" y="144" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">Lit + Playwright</text>
+
+  <line x1="716" y1="120" x2="742" y2="120" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="748" y="64" width="144" height="112" rx="10" fill="url(#card)" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="820" y="96" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold">OUTPUT</text>
+  <text x="820" y="122" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="bold">Single HTML</text>
+  <text x="820" y="144" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">dist/*.html</text>
+</svg>

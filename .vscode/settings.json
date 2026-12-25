@@ -1,0 +1,27 @@
+{
+	"[markdown]": {
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4,
+		"editor.detectIndentation": false,
+		"editor.formatOnSave": false
+	},
+	"[pug-markdown]": {
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4,
+		"editor.detectIndentation": false,
+		"editor.formatOnSave": false,
+		"editor.unicodeHighlight.ambiguousCharacters": false,
+		"editor.unicodeHighlight.invisibleCharacters": false
+	},
+	"files.associations": {
+		"*.md": "pug-markdown"
+	},
+	"markdown.validate.enabled": false,
+	"markdownlint.config": {
+		"default": false
+	},
+	"indentRainbow.ignoreErrorLanguages": [
+		"markdown",
+		"pug-markdown"
+	]
+}

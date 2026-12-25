@@ -1,0 +1,35 @@
+{
+	"name": "bun-md-article",
+	"type": "module",
+	"imports": {
+		"#LightDOM": "./lib/class/LightDOM.js",
+		"#zag-controller": "./lib/module/zag-controller.js",
+		"#indent-rule": "./lib/module/indent-rule.js"
+	},
+	"scripts": {
+		"dev": "bun --watch run server.js",
+		"build": "bun run server.js",
+		"setup:browser": "bunx playwright install --with-deps chromium"
+	},
+	"dependencies": {
+		"@shoelace-style/shoelace": "^2.19.1",
+		"@zag-js/accordion": "latest",
+		"@zag-js/core": "latest",
+		"@zag-js/dom-query": "latest",
+		"@zag-js/switch": "latest",
+		"@zag-js/tabs": "latest",
+		"@zag-js/vanilla": "latest",
+		"dompurify": "^3.2.4",
+		"highlight.js": "^11.11.1",
+		"katex": "^0.16.21",
+		"lit": "^3.2.1",
+		"marked": "^15.0.0",
+		"marked-alert": "^2.1.2",
+		"marked-gfm-heading-id": "^4.1.1",
+		"marked-highlight": "^2.2.1",
+		"marked-katex-extension": "^5.1.4",
+		"mermaid": "^11.4.1",
+		"open-props": "^1.7.15",
+		"playwright": "^1.49.1"
+	}
+}

@@ -44,10 +44,11 @@ Pug のようなインデント階層構文と Markdown の軽快さを融合し
 BunLitMarkDown/
 ├── markdown -> app/src/markdown  # ★【普段触る場所】記事・ドキュメント本体（執筆・画像追加）
 ├── html -> app/dist              # ★【すぐ確認できる場所】ビルドされた単一 HTML 成果物
-├── compose.yml                   # Docker Compose 設定
+├── compose.yaml                  # Docker Compose 設定
 ├── README.md                     # 本ドキュメント
 ├── AGENTS.md                     # AI メンテナンス・バイブコーディング用完全仕様書
 ├── .vscode/                      # VS Code ワークスペース設定＆独自シンタックス拡張
+└── sample/                       # プロトタイプサンプル（使うときはcompose.yaml記載のマウントを有効にすること。）
 └── app/
     ├── server.js                 # 【触らなくてOK】開発サーバー & ビルド実行スクリプト
     ├── package.json              # 依存パッケージ & #imports エイリアス定義

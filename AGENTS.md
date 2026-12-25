@@ -14,7 +14,7 @@ TypeScript・Vite・Webpack を一切使わず、**Bun のネイティブ機能�
 * **アクセシビリティ / 状態機械**: `@zag-js/*` (`#zag-controller` 経由)
 * **UI プリミティブ**: `@shoelace-style/shoelace`
 * **CSS / デザイントークン**: `open-props` + `app/src/main.css`
-* **本番ビルド（CSR プリレンダリング）**: `playwright` (Chromium)
+* **本番ビルド（CSR プリレンダリング）**: 純粋な Bun（format: iife による単一 HTML 直接出力）
 
 ---
 
@@ -33,8 +33,8 @@ AI が修正・追加を行う際は、以下の原則に違反する実装（Vi
 4. **Light DOM（全展開）優先と使い分け**:
    * ビルド後の静的 HTML ファイル単体で中身がすべて見えるよう、原則として `extends LightDOM`（`#LightDOM`）を使います。
    * 外部 CSS から完全に隔離したい独立ウィジェットのみ `extends LitElement`（Shadow DOM）を使います。
-5. **プリレンダリング後の二重描画防止**:
-   * `bun run build` 時、Playwright が CSR 完了後の `<html>` に `data-prerendered="true"` を付与して保存します。Light DOM コンポーネントはこれを見て再描画（`performUpdate`）をスキップし、イベントリスナーのみ再接続します。
+5. **クライアントサイド単一描画（CSR）と LightDOM のシンプル化**:
+   * `bun run build` 時、Playwright が CSR 完了後の `<html>` に `IIFE 形式の <script> インライン注入（file:// 直開き対応）` を付与して保存します。Light DOM コンポーネントはこれを見て再描画（`performUpdate`）をスキップし、イベントリスナーのみ再接続します。
 
 ---
 

@@ -21,7 +21,7 @@ Pug のようなインデント階層構文と Markdown の軽快さを融合し
   * バンドルされた CSS / JS / ローカル画像（SVG・Base64）はすべて HTML 内にインライン展開されるため、外部アセットのパス切れが起きません。
 * **使った部品だけを自動バンドル**:
   * ページ内で実際に使用したカスタム要素（Lit / Shoelace / Zag.js）だけを検出し、`Bun.build` で最小限のバンドルを生成します。
-* **Playwright による CSR プリレンダリング**:
+* **Chromium 不要の超高速ビルド（oven/bun:1-alpine）**:
   * 本番ビルド（`bun run build`）時はヘッドレス Chromium でコンポーネントや Mermaid 図解を展開済みの状態にしてから静的 HTML として保存します。
 
 ---
@@ -32,7 +32,7 @@ Pug のようなインデント階層構文と Markdown の軽快さを融合し
 * **Markdown パーサー**: Marked + カスタム拡張 (`app/src/syntax/*.js`)
 * **UI コンポーネント**: Lit (Pure JS), Shoelace, Zag.js
 * **CSS / デザイントークン**: Open Props + `app/src/main.css`
-* **静的 HTML プリレンダリング**: Playwright (Chromium)
+* **静的 HTML プリレンダリング**: oven/bun:1-alpine (IIFE インラインバンドル)
 
 ---
 
